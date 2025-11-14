@@ -8,8 +8,12 @@ const PORT = 4000;
 // to serve all files from the 'public' directory.
 app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/", (res, req) => {
+app.get("/", (req, res) => {
 	res.sendFile("index.html");
+});
+
+app.get("/contact", (req, res) => {
+	res.sendFile(path.join(__dirname, "public", "contact.html"));
 });
 
 app.listen(PORT, () => {
